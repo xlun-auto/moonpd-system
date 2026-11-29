@@ -1047,8 +1047,8 @@ const ALLOWED_RESEARCH_IDS = ['andymun'];
 const RESEARCH_PASSWORD_HASH = '438ea118a31f25c5ea6635c696899b4376c494a0d99b6b99e818fb9f6756aa2d';
 const INACTIVITY_LIMIT_MS = 5 * 60 * 1000;
 const SESSION_AUTH_KEY = 'marketlens_auth_session_v1';
-const COVER_DISGUISE_TITLE = 'MarketLens — 미디어·콘텐츠 시장조사 리서치';
-const APP_REAL_TITLE = '문PD 커리어 · 캐시카우';
+const COVER_DISGUISE_TITLE = 'PROJECT LUN — STANDBY';
+const APP_REAL_TITLE = 'PROJECT LUN — 인생 2막 3D AI 사령부';
 
 let authInactivityTimer = null;
 let authHeartbeatInterval = null;
@@ -1370,8 +1370,8 @@ function lockSessionNow(reason = 'manual') {
     if (ssReason) {
       ssReason.textContent =
         reason === 'timeout'
-          ? '5분간 활동이 없어 3D 섹터 트윈 대기 모드로 자동 전환되었습니다.'
-          : 'MarketLens 3D 섹터 트윈 실시간 대기 화면';
+          ? '5분간 활동이 없어 PROJECT LUN 대기 모드로 자동 전환되었습니다.'
+          : 'PROJECT LUN · 화성 유리 돔 사령실 실시간 대기 화면';
     }
     if (reason === 'timeout') {
       setCoverLockReason('보안을 위해 5분간 활동이 없어 자동 잠금되었습니다. 다시 로그인해 주세요.');
@@ -5904,4 +5904,262 @@ async function enqueueRemotePcCommand(cmdType = 'crawl', data = {}) {
 window.addEventListener('DOMContentLoaded', () => {
   pullMarsMissionsFromSheets();
   loadDriveMusicTracks(false);
+});
+
+
+// ============================================================================
+// 17. PROJECT LUN — 실시간 하늘 분위기 전환 & 음성 AI 비서 '룬 (LUN)'
+// ============================================================================
+const LUN_MOOD_PREF_KEY = 'project_lun_sky_mood_v1';
+let lunSkyMood = localStorage.getItem(LUN_MOOD_PREF_KEY) || 'auto';
+let lunRecognition = null;
+let lunIsListening = false;
+
+// PROJECT LUN 타이틀 통일 (가짜 위장 제거)
+try {
+  document.title = 'PROJECT LUN — 인생 2막 3D AI 사령부';
+} catch (e) {}
+
+// missions 스테이션 추가 매핑
+if (typeof ASTRO_STATIONS === 'object' && ASTRO_STATIONS) {
+  ASTRO_STATIONS.missions = {
+    title: '룬 미션 코어 · 4대 트랙',
+    icon: '✦',
+    accent: '#ff9f0a',
+    tab: 'missions',
+    track: null,
+  };
+}
+
+function setLunSkyMood(moodKey = 'auto', silent = false) {
+  const valid = ['auto', 'dawn', 'day', 'sunset', 'night'];
+  lunSkyMood = valid.includes(moodKey) ? moodKey : 'auto';
+  try {
+    localStorage.setItem(LUN_MOOD_PREF_KEY, lunSkyMood);
+  } catch (e) {}
+
+  document.querySelectorAll('.lun-mood-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.mood === lunSkyMood);
+  });
+
+  if (window.__MARS_GAME_STATE__) {
+    window.__MARS_GAME_STATE__.mood = lunSkyMood;
+    window.dispatchEvent(new CustomEvent('mars:game-updated', { detail: { ...window.__MARS_GAME_STATE__ } }));
+  }
+
+  if (!silent) {
+    const labels = {
+      auto: '실제 현재 시각 자동 하늘',
+      dawn: '아침 노을 분위기',
+      day: '화성 대낮 분위기',
+      sunset: '저녁 석양 분위기',
+      night: '밤 별하늘·오로라 분위기',
+    };
+    showToast(`🌌 ${labels[lunSkyMood]}로 전환했습니다.`);
+  }
+}
+
+// syncMarsDioramaState 실행 시 현재 하늘 분위기도 함께 브로드캐스트
+(function bindLunMoodToState() {
+  const origSync = window.syncMarsDioramaState;
+  if (typeof origSync === 'function') {
+    window.syncMarsDioramaState = function () {
+      const r = origSync();
+      if (window.__MARS_GAME_STATE__) {
+        window.__MARS_GAME_STATE__.mood = lunSkyMood;
+        window.dispatchEvent(new CustomEvent('mars:game-updated', { detail: { ...window.__MARS_GAME_STATE__ } }));
+      }
+      return r;
+    };
+  }
+})();
+
+function speakLunResponse(text) {
+  showToast(`✦ 룬: ${text}`);
+  if (!('speechSynthesis' in window) || !astroSfxEnabled) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ko-KR';
+    utter.rate = 1.06;
+    utter.pitch = 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
+function handleLunVoiceCommandText(rawTranscript) {
+  const txt = String(rawTranscript || '').trim();
+  if (!txt) return;
+  const cmd = txt.replace(/\s+/g, '');
+
+  // 1) BGM / Spotify / 우주음 제어
+  if (cmd.includes('스포티파이')) {
+    const pop = document.getElementById('astroAudioPopover');
+    if (pop) pop.classList.add('open');
+    switchAstroAudioTab('spotify');
+    speakLunResponse('스포티파이 플레이어를 열었습니다.');
+    return;
+  }
+  if (cmd.includes('우주음꺼') || cmd.includes('우주음중지') || cmd.includes('우주음멈')) {
+    if (astroAmbientOn) toggleAstroAmbientSynth();
+    speakLunResponse('우주 앰비언트 사운드를 껐습니다.');
+    return;
+  }
+  if (cmd.includes('우주음') || cmd.includes('앰비언트')) {
+    if (!astroAmbientOn) toggleAstroAmbientSynth();
+    speakLunResponse('우주 앰비언트 사운드를 켰습니다.');
+    return;
+  }
+  if (cmd.includes('한곡반복') || cmd.includes('한곡무한')) {
+    if (astroLoopMode !== 'one') toggleAstroLoopMode();
+    speakLunResponse('한곡 무한루프로 설정했습니다.');
+    return;
+  }
+  if (cmd.includes('전곡반복') || cmd.includes('전곡무한') || cmd.includes('전체반복')) {
+    if (astroLoopMode !== 'all') toggleAstroLoopMode();
+    speakLunResponse('전곡 무한루프로 설정했습니다.');
+    return;
+  }
+  if (cmd.includes('다음곡') || cmd.includes('다음노래')) {
+    nextAstroTrack();
+    speakLunResponse('다음 곡으로 넘겼습니다.');
+    return;
+  }
+  if (cmd.includes('이전곡') || cmd.includes('이전노래')) {
+    prevAstroTrack();
+    speakLunResponse('이전 곡을 재생합니다.');
+    return;
+  }
+  if (cmd.includes('음악꺼') || cmd.includes('음악멈') || cmd.includes('노래멈') || cmd.includes('일시정지') || cmd.includes('정지')) {
+    if (astroAudioEl && !astroAudioEl.paused) astroAudioEl.pause();
+    if (astroAmbientOn) toggleAstroAmbientSynth();
+    updateAstroAudioUI();
+    speakLunResponse('배경음을 멈췄습니다.');
+    return;
+  }
+  if (cmd.includes('음악') || cmd.includes('노래') || cmd.includes('재생') || cmd.includes('틀어')) {
+    if (astroPlaylist.length > 0) {
+      if (astroAudioEl && astroAudioEl.paused) toggleAstroBgmPlay();
+      else if (!astroAudioEl || !astroAudioEl.src) playAstroTrackAt(0);
+      speakLunResponse('음악을 재생합니다.');
+    } else {
+      if (!astroAmbientOn) toggleAstroAmbientSynth();
+      speakLunResponse('등록된 곡이 없어 내장 우주 앰비언트를 재생합니다.');
+    }
+    return;
+  }
+
+  // 2) 하늘 / 분위기 전환
+  if (cmd.includes('밤') || cmd.includes('별') || cmd.includes('오로라') || cmd.includes('야간')) {
+    setLunSkyMood('night', true);
+    speakLunResponse('밤 별하늘과 오로라 분위기로 전환했습니다.');
+    return;
+  }
+  if (cmd.includes('석양') || cmd.includes('노을') || cmd.includes('저녁')) {
+    setLunSkyMood('sunset', true);
+    speakLunResponse('화성 저녁 석양 분위기로 전환했습니다.');
+    return;
+  }
+  if (cmd.includes('아침') || cmd.includes('새벽')) {
+    setLunSkyMood('dawn', true);
+    speakLunResponse('아침 노을 하늘로 바꿨습니다.');
+    return;
+  }
+  if (cmd.includes('낮') || cmd.includes('밝게')) {
+    setLunSkyMood('day', true);
+    speakLunResponse('화성 대낮 하늘로 전환했습니다.');
+    return;
+  }
+  if (cmd.includes('자동시간') || cmd.includes('현재시간')) {
+    setLunSkyMood('auto', true);
+    speakLunResponse('실제 현재 시각 자동 하늘 모드로 복귀했습니다.');
+    return;
+  }
+
+  // 3) 빠른 콘솔 이동 & 브리핑
+  if (cmd.includes('브리핑') || cmd.includes('현황')) {
+    const done = marsTasks.filter((t) => t.done).length;
+    const total = marsTasks.length;
+    const jobs = window.__MARS_GAME_STATE__?.stats?.totalJobs || 0;
+    speakLunResponse(`현재 미션 ${total}개 중 ${done}개 완료, 기회 레이더 ${jobs}건이 대기 중입니다.`);
+    return;
+  }
+  if (cmd.includes('레이더') || cmd.includes('공고')) {
+    openMarsStation('radar_jobs');
+    speakLunResponse('기회 레이더 콘솔을 열었습니다.');
+    return;
+  }
+  if (cmd.includes('워룸') || cmd.includes('일정') || cmd.includes('재무')) {
+    openMarsStation('warroom_hub');
+    speakLunResponse('워룸 전략 테이블을 열었습니다.');
+    return;
+  }
+  if (cmd.includes('미션') || cmd.includes('할일')) {
+    openMarsStation('missions');
+    speakLunResponse('룬 미션 코어를 열었습니다.');
+    return;
+  }
+  if (cmd.includes('대기') || cmd.includes('잠금')) {
+    speakLunResponse('대기 모드로 전환합니다.');
+    setTimeout(() => lockSessionNow('timeout'), 400);
+    return;
+  }
+
+  speakLunResponse(`"${txt}" 명령을 들었습니다. 음악 재생, 밤 분위기, 석양, 브리핑 등으로 말씀해 보세요.`);
+}
+
+function setLunVoiceOrbState(listening) {
+  lunIsListening = listening;
+  const btn = document.getElementById('lunVoiceOrbBtn');
+  const txt = document.getElementById('lunVoiceOrbText');
+  if (btn) btn.classList.toggle('is-listening', listening);
+  if (txt) txt.textContent = listening ? '🎙 듣는 중...' : '✦ 룬';
+}
+
+function toggleLunVoiceCommand() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    // 마이크 미지원 브라우저 폴백: 텍스트 입력으로 룬에게 명령
+    openInputDialog({
+      title: '✦ 룬 (LUN) 명령 입력',
+      message: '음악 재생, 밤 분위기, 석양, 스포티파이, 브리핑 등 원하는 명령을 입력하세요.',
+      placeholder: '예: 밤 분위기로 바꿔줘',
+      confirmLabel: '실행',
+      onSubmit: (val) => handleLunVoiceCommandText(val),
+    });
+    return;
+  }
+
+  if (lunIsListening && lunRecognition) {
+    try { lunRecognition.stop(); } catch (e) {}
+    setLunVoiceOrbState(false);
+    return;
+  }
+
+  playAstroSfx('station');
+  lunRecognition = new SR();
+  lunRecognition.lang = 'ko-KR';
+  lunRecognition.interimResults = false;
+  lunRecognition.maxAlternatives = 1;
+
+  lunRecognition.onstart = () => setLunVoiceOrbState(true);
+  lunRecognition.onend = () => setLunVoiceOrbState(false);
+  lunRecognition.onerror = () => {
+    setLunVoiceOrbState(false);
+    showToast('마이크 권한이 없거나 음성이 인식되지 않았습니다.');
+  };
+  lunRecognition.onresult = (ev) => {
+    const transcript = ev?.results?.[0]?.[0]?.transcript || '';
+    handleLunVoiceCommandText(transcript);
+  };
+
+  try {
+    lunRecognition.start();
+  } catch (e) {
+    setLunVoiceOrbState(false);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  setLunSkyMood(lunSkyMood, true);
 });
