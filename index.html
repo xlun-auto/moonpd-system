@@ -2,9 +2,14 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MarketLens — 미디어·콘텐츠 시장조사 리서치</title>
-  <link rel="stylesheet" href="styles.css?v=astro4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060a17" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PROJECT LUN — 인생 2막 3D AI 사령부</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css?v=lun1" />
   <script type="importmap">
     {
       "imports": {
@@ -22,36 +27,21 @@
     }
   </script>
 </head>
-<body class="mars-layout-mode">
+<body class="mars-layout-mode lun-dome-mode">
   <canvas id="cosmosCanvas" aria-hidden="true"></canvas>
 
-  <!-- 시장조사 앱 위장 표지 및 ID/PW 인증 게이트 (5분 미사용 시 자동 복귀) -->
-  <section id="authCoverScreen" class="cover-screen" aria-label="MarketLens 시장조사 로그인">
+  <!-- 사령관 인증 모달 (대기화면 '사령관 인증' 클릭 시 표시) -->
+  <section id="authCoverScreen" class="cover-screen" aria-label="PROJECT LUN 사령관 인증" style="display:none;">
     <div class="cover-card">
       <div class="cover-top-badge">
         <span class="cover-dot"></span>
-        <span>MARKET RESEARCH WORKSPACE · v2.4 · 3D TWIN</span>
+        <span>PROJECT LUN · GLASS DOME OS v1.0</span>
       </div>
       <div class="cover-brand">
-        <div class="cover-logo" aria-hidden="true">ML</div>
+        <div class="cover-logo" aria-hidden="true">✦</div>
         <div>
-          <h1 class="cover-title">MarketLens Intelligence</h1>
-          <p class="cover-subtitle">미디어 · 커머스 · 콘텐츠 산업 시장 동향 및 3D 섹터 트윈 시뮬레이션 플랫폼</p>
-        </div>
-      </div>
-
-      <div class="cover-metrics">
-        <div class="cover-metric-tile">
-          <div class="cover-metric-num num">27</div>
-          <div class="cover-metric-label">모니터링 채널</div>
-        </div>
-        <div class="cover-metric-tile">
-          <div class="cover-metric-num num">3D</div>
-          <div class="cover-metric-label">섹터 트윈 엔진</div>
-        </div>
-        <div class="cover-metric-tile">
-          <div class="cover-metric-num num">5m</div>
-          <div class="cover-metric-label">비활성 자동 잠금</div>
+          <h1 class="cover-title">PROJECT LUN</h1>
+          <p class="cover-subtitle">문대표 인생 2막 1인칭 3D 사령부 · AI 비서 룬(LUN)</p>
         </div>
       </div>
 
@@ -59,68 +49,73 @@
 
       <form id="coverLoginForm" class="cover-login-form" onsubmit="handleResearchLoginSubmit(event)">
         <div class="cover-field-group">
-          <label class="cover-field-label" for="loginUserId">리서처 ID</label>
-          <input type="text" id="loginUserId" class="field-input cover-input" placeholder="리서처 ID 입력" autocomplete="username" required />
+          <label class="cover-field-label" for="loginUserId">사령관 ID</label>
+          <input type="text" id="loginUserId" class="field-input cover-input" placeholder="ID 입력" autocomplete="username" required />
         </div>
         <div class="cover-field-group">
-          <label class="cover-field-label" for="loginPassword">액세스 비밀번호</label>
+          <label class="cover-field-label" for="loginPassword">액세스 코드</label>
           <input type="password" id="loginPassword" class="field-input cover-input" placeholder="비밀번호 입력" autocomplete="current-password" required />
         </div>
         <div class="cover-actions">
           <button type="submit" id="researchLoginBtn" class="btn btn-primary cover-login-btn">
-            <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            리서치 워크스페이스 입장
+            사령실 입장
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="enterMarsScreensaverFromCover()" title="로그인 카드 숨기고 3D 스크린세이버 감상">
-            3D 대기 화면 보기
+          <button type="button" class="btn btn-outline btn-sm" onclick="enterMarsScreensaverFromCover()">
+            LUN 대기 화면
           </button>
         </div>
       </form>
-
-      <p class="cover-footnote">
-        승인된 리서처 계정 전용 · 5분 미사용 시 3D 섹터 트윈 스크린세이버로 자동 전환됩니다.
-      </p>
     </div>
   </section>
 
-  <!-- 100% 풀스크린 아스트로니어 3D 기지 월드 + 플로팅 홀로그램 스테이션 드로어 -->
+  <!-- 100% 풀스크린 1인칭 유리 돔 3D 사령실 + 플로팅 홀로그램 콘솔 제어판 -->
   <div id="workspaceSplit" class="workspace-split is-locked">
-    <aside id="marsViewportPane" class="mars-viewport-pane" aria-label="3D Sector Twin Simulation">
+    <aside id="marsViewportPane" class="mars-viewport-pane" aria-label="PROJECT LUN 1인칭 유리 돔 사령실">
       <div id="marsCanvasRoot" class="mars-canvas-root"></div>
-      <div id="marsLoadingBadge" class="mars-loading-badge">MARS-04 기지 시뮬레이션 초기화 중...</div>
+      <div id="marsLoadingBadge" class="mars-loading-badge">PROJECT LUN 유리 돔 사령실 초기화 중...</div>
 
-      <!-- 상단 아스트로니어 스타일 게임 HUD -->
+      <!-- 상단 HUD -->
       <div class="mars-hud-top">
         <div class="astro-hud-left">
           <div class="mars-hud-badge">
             <span class="mars-live-dot"></span>
-            <span class="mars-hud-title">3D Sector Twin</span>
+            <span class="mars-hud-title">PROJECT LUN</span>
             <span class="mars-hud-sep">·</span>
-            <span class="mars-hud-sub num" id="astroLevelBadge">LV.2 개척 전초기지</span>
+            <span class="mars-hud-sub num" id="astroLevelBadge">LV.2 개척 사령부</span>
           </div>
           <div class="astro-resource-bar" id="astroResourceBar">
-            <span class="astro-res-pill res-power" title="전력망 출력 (TRK-01 핵심업무)">
+            <span class="astro-res-pill res-power" title="전력망 (TRK-01 핵심업무)">
               ⚡ <strong class="num" id="astroPowerVal">45 kW</strong>
             </span>
-            <span class="astro-res-pill res-o2" title="생명유지 산소 (TRK-04 건강·라이프)">
+            <span class="astro-res-pill res-o2" title="생명유지 (TRK-04 건강·라이프)">
               O₂ <strong class="num" id="astroO2Val">75%</strong>
             </span>
-            <span class="astro-res-pill res-bytes" title="누적 리서치 바이트 (미션 완료 XP)">
+            <span class="astro-res-pill res-bytes" title="누적 바이트 (미션 완료 XP)">
               ✦ <strong class="num" id="astroBytesVal">480 B</strong>
             </span>
           </div>
         </div>
 
         <div class="mars-hud-controls">
+          <!-- 하늘/분위기 원탭 전환 (자동 / 아침 / 낮 / 석양 / 밤) -->
+          <div class="lun-mood-bar mars-hud-unlocked-only" role="group" aria-label="하늘 분위기">
+            <button type="button" class="lun-mood-btn active" data-mood="auto" onclick="setLunSkyMood('auto')" title="실제 현재 시각 자동 연동">자동</button>
+            <button type="button" class="lun-mood-btn" data-mood="dawn" onclick="setLunSkyMood('dawn')" title="아침 노을">🌅</button>
+            <button type="button" class="lun-mood-btn" data-mood="day" onclick="setLunSkyMood('day')" title="화성 대낮">☀️</button>
+            <button type="button" class="lun-mood-btn" data-mood="sunset" onclick="setLunSkyMood('sunset')" title="저녁 석양">🌇</button>
+            <button type="button" class="lun-mood-btn" data-mood="night" onclick="setLunSkyMood('night')" title="밤 별하늘·오로라">🌌</button>
+          </div>
+
+          <!-- BGM 주크박스 (대기화면에서도 항상 사용 가능) -->
           <div class="astro-audio-wrap">
-            <button type="button" class="mars-hud-btn astro-bgm-trigger" id="astroBgmTriggerBtn" onclick="toggleAstroAudioPopover(event)" title="배경음(BGM) & 효과음 제어">
+            <button type="button" class="mars-hud-btn astro-bgm-trigger" id="astroBgmTriggerBtn" onclick="toggleAstroAudioPopover(event)" title="배경음(BGM) & Spotify & 효과음">
               <span class="astro-bgm-dot" id="astroBgmDot"></span>
               <span id="astroBgmBtnLabel">BGM</span>
             </button>
             <div class="astro-audio-popover" id="astroAudioPopover" onclick="event.stopPropagation()">
               <div class="astro-audio-head">
                 <div>
-                  <div class="astro-audio-title">MARS-04 사운드 · BGM 주크박스</div>
+                  <div class="astro-audio-title">LUN 사운드 · BGM 주크박스</div>
                   <div class="astro-audio-sub" id="astroNowPlayingLabel">재생 중인 트랙 없음</div>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" id="astroSfxToggleBtn" onclick="toggleAstroSfx()" title="효과음·클릭음 ON/OFF">
@@ -128,7 +123,6 @@
                 </button>
               </div>
 
-              <!-- 2-Tab Switch: 내 음악(드라이브/로컬) vs Spotify -->
               <div class="astro-audio-tabs" role="tablist">
                 <button type="button" class="astro-audio-tab active" data-audio-tab="local" onclick="switchAstroAudioTab('local')">
                   🎵 내 음악 · 드라이브
@@ -138,7 +132,6 @@
                 </button>
               </div>
 
-              <!-- Tab 1: 내 음악 (Google Drive MoonPD_BGM + 로컬 music + 파일 추가) -->
               <div id="astroAudioPaneLocal" class="astro-audio-pane">
                 <div class="astro-seek-row">
                   <span class="num" id="astroTimeCur">00:00</span>
@@ -167,10 +160,10 @@
                   <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('astroMusicFileInput').click()">
                     + 파일 추가
                   </button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="loadDriveMusicTracks(true)" title="구글 드라이브 MoonPD_BGM 폴더 음악 불러오기">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="loadDriveMusicTracks(true)" title="구글 드라이브 MoonPD_BGM 폴더">
                     ☁️ 드라이브
                   </button>
-                  <button type="button" class="btn btn-outline btn-sm" onclick="scanLocalMusicFolder(true)" title="PC moonpd_system/music 폴더 스캔">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="scanLocalMusicFolder(true)" title="PC music 폴더">
                     PC폴더
                   </button>
                 </div>
@@ -179,7 +172,6 @@
                 <div class="astro-playlist" id="astroPlaylistBox"></div>
               </div>
 
-              <!-- Tab 2: Spotify 공식 임베드 플레이어 -->
               <div id="astroAudioPaneSpotify" class="astro-audio-pane" style="display:none;">
                 <form class="astro-spotify-form" onsubmit="addSpotifyUrlFromInput(event)">
                   <input type="text" id="astroSpotifyUrlInput" class="field-input" placeholder="Spotify 플레이리스트/곡 링크 붙여넣기..." autocomplete="off" />
@@ -195,12 +187,11 @@
             </div>
           </div>
 
-          <button type="button" class="mars-hud-btn mars-hud-unlocked-only" onclick="resetMarsCamera()" title="전체 행성 시점으로 복귀">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            전체 시점
+          <button type="button" class="mars-hud-btn mars-hud-unlocked-only" onclick="resetMarsCamera()" title="정면 시점으로 복귀">
+            정면 시점
           </button>
           <div class="header-more-wrap mars-hud-unlocked-only">
-            <button type="button" class="mars-hud-btn" id="headerMoreBtn" onclick="toggleHeaderMoreMenu(event)" title="외부 연동 및 보기 전환" aria-haspopup="true" aria-expanded="false">
+            <button type="button" class="mars-hud-btn" id="headerMoreBtn" onclick="toggleHeaderMoreMenu(event)" title="외부 연동" aria-haspopup="true" aria-expanded="false">
               ⋯
             </button>
             <div class="header-more-menu" id="headerMoreMenu" role="menu">
@@ -213,57 +204,45 @@
               </a>
             </div>
           </div>
-          <button type="button" class="mars-hud-btn mars-hud-btn-standby mars-hud-unlocked-only" onclick="lockSessionNow('timeout')" title="즉시 3D 대기 모드 전환 (단축키: Alt+L)">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            대기 모드
+          <button type="button" class="mars-hud-btn mars-hud-btn-standby mars-hud-unlocked-only" onclick="lockSessionNow('timeout')" title="LUN 대기 모드 (Alt+L)">
+            대기
           </button>
         </div>
       </div>
 
-      <!-- 하단 중앙 아스트로니어 스테이션 퀵 독 (3D 건물 클릭과 1:1 동기화) -->
+      <!-- 하단 중앙: 룬(LUN) 음성 비서 오브 + 4대 실내 콘솔 퀵 독 -->
       <div class="astro-dock-wrap" id="marsTelemetryBar">
-        <div class="astro-dock" role="navigation" aria-label="화성 기지 스테이션 이동">
-          <button type="button" class="astro-dock-btn" data-station="TRK-01" style="--dock-accent:#38bdf8" onclick="openMarsStation('TRK-01')">
-            <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">풍력 발전소</span>
-            <span class="astro-dock-val num" id="marsTeleTrk1">0%</span>
-          </button>
-          <button type="button" class="astro-dock-btn" data-station="TRK-02" style="--dock-accent:#fde047" onclick="openMarsStation('TRK-02')">
-            <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">탐사 로버</span>
-            <span class="astro-dock-val num" id="marsTeleTrk2">0%</span>
-          </button>
-          <button type="button" class="astro-dock-btn" data-station="TRK-03" style="--dock-accent:#ff9f0a" onclick="openMarsStation('TRK-03')">
-            <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">중앙 본부 돔</span>
-            <span class="astro-dock-val num" id="marsTeleTrk3">0%</span>
-          </button>
-          <button type="button" class="astro-dock-btn" data-station="TRK-04" style="--dock-accent:#10b981" onclick="openMarsStation('TRK-04')">
-            <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">생명유지 모듈</span>
-            <span class="astro-dock-val num" id="marsTeleTrk4">0%</span>
+        <div class="astro-dock" role="navigation" aria-label="PROJECT LUN 사령실 콘솔">
+          <button type="button" class="lun-voice-orb" id="lunVoiceOrbBtn" onclick="toggleLunVoiceCommand()" title="음성 비서 룬(LUN) 호출 — 음악·분위기·브리핑">
+            <span class="lun-orb-ring"></span>
+            <span class="lun-orb-text" id="lunVoiceOrbText">✦ 룬</span>
           </button>
           <span class="astro-dock-sep" aria-hidden="true"></span>
-          <button type="button" class="astro-dock-btn" data-station="radar_jobs" style="--dock-accent:#60a5fa" onclick="openMarsStation('radar_jobs')">
+          <button type="button" class="astro-dock-btn" data-station="missions" style="--dock-accent:#ff9f0a" onclick="openMarsStation('missions')">
+            <span class="astro-dock-dot"></span>
+            <span class="astro-dock-label">룬 미션</span>
+            <span class="astro-dock-val num" id="marsTeleTrk3">0%</span>
+          </button>
+          <button type="button" class="astro-dock-btn" data-station="radar_jobs" style="--dock-accent:#38bdf8" onclick="openMarsStation('radar_jobs')">
             <span class="astro-dock-dot"></span>
             <span class="astro-dock-label">기회 레이더</span>
             <span class="astro-dock-val num" id="astroRadarCount">0</span>
           </button>
-          <button type="button" class="astro-dock-btn" data-station="research_lab" style="--dock-accent:#a78bfa" onclick="openMarsStation('research_lab')">
-            <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">AI 연구실</span>
-          </button>
           <button type="button" class="astro-dock-btn" data-station="warroom_hub" style="--dock-accent:#fb7185" onclick="openMarsStation('warroom_hub')">
             <span class="astro-dock-dot"></span>
-            <span class="astro-dock-label">워룸 관제탑</span>
+            <span class="astro-dock-label">워룸·일정</span>
+          </button>
+          <button type="button" class="astro-dock-btn" data-station="research_lab" style="--dock-accent:#a78bfa" onclick="openMarsStation('research_lab')">
+            <span class="astro-dock-dot"></span>
+            <span class="astro-dock-label">AI·이력서</span>
           </button>
         </div>
       </div>
 
-      <!-- 5분 비활성 자동 잠금 / 초기 대기 시 감성 풀스크린 스크린세이버 HUD -->
+      <!-- LUN STANDBY 대기화면 (실시간 날짜·시:분:초 + 초 옆 투명 비밀 버튼 + BGM 제어) -->
       <div id="marsScreensaverHud" class="mars-screensaver-hud" style="display:none;">
         <div class="mars-ss-info">
-          <div class="mars-ss-date num" id="marsScreensaverDate">2026.11.22 (일)</div>
+          <div class="mars-ss-date num" id="marsScreensaverDate">2026.11.29 (일)</div>
           <div class="mars-ss-clock-row">
             <div class="mars-ss-clock num" id="marsScreensaverClock">00:00:00</div>
             <button
@@ -275,185 +254,131 @@
               aria-hidden="true"
             ></button>
           </div>
-          <div class="mars-ss-title">MarketLens Intelligence · 3D Sector Twin Simulation</div>
-          <div class="mars-ss-sub" id="marsScreensaverReason">3D 섹터 트윈 실시간 대기 모드</div>
+          <div class="mars-ss-title">PROJECT LUN · GLASS DOME STANDBY</div>
+          <div class="mars-ss-sub" id="marsScreensaverReason">화성 유리 돔 사령실 대기 모드</div>
         </div>
         <button type="button" class="btn btn-primary btn-sm mars-ss-unlock-btn" onclick="openAuthCoverFromScreensaver()">
-          <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          리서처 인증 열기
+          사령관 인증
         </button>
       </div>
     </aside>
 
-  <!-- 플로팅 홀로그램 스테이션 제어판 (3D 건물 클릭 시 슬라이드 오픈) -->
-  <div class="app-shell astro-holo-drawer" id="mainAppShell" style="display:none;">
-    <header class="top-header">
-      <div class="header-inner">
-        <div class="brand-area">
-          <div class="brand-logo" id="astroDrawerIcon" aria-hidden="true">M</div>
-          <div class="brand-title">
-            <h1>
-              <span id="astroDrawerTitle">MARS-04 기지 제어판</span>
-              <span class="status-chip" id="syncStatusBadge">로딩중</span>
-            </h1>
+    <!-- 플로팅 홀로그램 콘솔 제어판 -->
+    <div class="app-shell astro-holo-drawer" id="mainAppShell" style="display:none;">
+      <header class="top-header">
+        <div class="header-inner">
+          <div class="brand-area">
+            <div class="brand-logo" id="astroDrawerIcon" aria-hidden="true">✦</div>
+            <div class="brand-title">
+              <h1>
+                <span id="astroDrawerTitle">PROJECT LUN 콘솔</span>
+                <span class="status-chip" id="syncStatusBadge">로딩중</span>
+              </h1>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('saved')" title="관심공고함">
+              ★ <span id="headerSavedCount" class="num">0</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" id="headerBatchBtn" onclick="runBatchConvertAndApply()" title="선택 공고 일괄 지원서 변환">
+              일괄 <span id="selectedCount" class="num">0</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeMarsStationDrawer()" title="제어판 닫고 1인칭 사령실 보기 (ESC)">
+              ✕ 닫기
+            </button>
           </div>
         </div>
+      </header>
 
-        <div class="header-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="switchTab('saved')" title="관심공고함">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span id="headerSavedCount" class="num">0</span>
+      <div class="tabs-sticky-bar">
+        <nav class="tabs-nav" role="tablist" aria-label="콘솔 메뉴">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="missions" onclick="switchTab('missions')">
+            룬 미션 <span class="tab-count num" id="tabCountMissions">0</span>
           </button>
-          <button type="button" class="btn btn-outline btn-sm" id="headerBatchBtn" onclick="runBatchConvertAndApply()" title="선택 공고 일괄 지원서 변환">
-            일괄 <span id="selectedCount" class="num">0</span>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="career" onclick="switchTab('career')">
+            정규직 <span class="tab-count num" id="tabCountCareer">0</span>
           </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="closeMarsStationDrawer()" title="제어판 닫고 3D 행성 전체 보기 (ESC)">
-            ✕ 닫기
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="alba" onclick="switchTab('alba')">
+            알바 <span class="tab-count num" id="tabCountAlba">0</span>
           </button>
-        </div>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="freelance" onclick="switchTab('freelance')">
+            외주 <span class="tab-count num" id="tabCountFreelance">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contests" onclick="switchTab('contests')">
+            공모 <span class="tab-count num" id="tabCountContests">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="saved" onclick="switchTab('saved')">
+            관심 <span class="tab-count num" id="tabCountSaved">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="career_analysis" onclick="switchTab('career_analysis')">
+            AI분석
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="analytics" onclick="switchTab('analytics')">
+            이력서
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="radar" onclick="switchTab('radar')">
+            사이트 <span class="tab-count num" id="tabCountRadar">0</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="life_hub" onclick="switchTab('life_hub')">
+            워룸·일정
+          </button>
+        </nav>
       </div>
-    </header>
 
-    <!-- 상단 고정(Sticky) 탭 내비게이션 -->
-    <div class="tabs-sticky-bar">
-      <nav class="tabs-nav" role="tablist" aria-label="메인 메뉴">
-        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="missions" onclick="switchTab('missions')">
-          트랙·할일 <span class="tab-count num" id="tabCountMissions">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="career" onclick="switchTab('career')">
-          정규직 <span class="tab-count num" id="tabCountCareer">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="alba" onclick="switchTab('alba')">
-          알바 <span class="tab-count num" id="tabCountAlba">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="freelance" onclick="switchTab('freelance')">
-          외주 <span class="tab-count num" id="tabCountFreelance">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contests" onclick="switchTab('contests')">
-          공모 <span class="tab-count num" id="tabCountContests">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="saved" onclick="switchTab('saved')">
-          관심 <span class="tab-count num" id="tabCountSaved">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="career_analysis" onclick="switchTab('career_analysis')">
-          직군분석
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="analytics" onclick="switchTab('analytics')">
-          이력서
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="radar" onclick="switchTab('radar')">
-          사이트 <span class="tab-count num" id="tabCountRadar">0</span>
-        </button>
-        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="life_hub" onclick="switchTab('life_hub')">
-          일정·프로젝트
-        </button>
-      </nav>
+      <main class="container">
+        <section class="kpi-grid" aria-label="기회 레이더 요약">
+          <button type="button" class="kpi-card" onclick="switchTab('career')"><span class="kpi-label">정규</span><span class="kpi-value num" id="kpiCareerCount">0</span></button>
+          <button type="button" class="kpi-card" onclick="switchTab('alba')"><span class="kpi-label">알바</span><span class="kpi-value num" id="kpiAlbaCount">0</span></button>
+          <button type="button" class="kpi-card" onclick="switchTab('freelance')"><span class="kpi-label">외주</span><span class="kpi-value num" id="kpiFreelanceCount">0</span></button>
+          <button type="button" class="kpi-card" onclick="switchTab('contests')"><span class="kpi-label">공모</span><span class="kpi-value num" id="kpiContestCount">0</span></button>
+          <button type="button" class="kpi-card" onclick="switchTab('career_analysis')"><span class="kpi-label">평균</span><span class="kpi-value num" id="kpiAvgProb">91%</span></button>
+        </section>
+
+        <section class="toolbar" aria-label="공고 검색 및 필터">
+          <div class="search-box">
+            <div class="search-input-wrap">
+              <input type="text" id="searchInput" class="search-input" placeholder="키워드 검색" oninput="onFilterChanged()" onkeydown="if(event.key==='Enter') triggerLiveCrawl()" />
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="liveCrawlBtn" onclick="triggerLiveCrawl()">수집</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetSearchFilter()">초기화</button>
+          </div>
+          <div class="filter-row">
+            <select id="regionFilter" class="filter-select" onchange="onFilterChanged()" aria-label="지역 필터">
+              <option value="ALL">전체 지역</option>
+              <option value="서울">서울</option>
+              <option value="경기·인천">경기·인천</option>
+              <option value="부산·울산·경남">부산·울산·경남</option>
+              <option value="대구·경북">대구·경북</option>
+              <option value="대전·충청">대전·충청</option>
+              <option value="광주·전라">광주·전라</option>
+              <option value="강원·제주">강원·제주</option>
+              <option value="재택·전국">재택·전국</option>
+            </select>
+            <select id="siteFilter" class="filter-select" onchange="onFilterChanged()" aria-label="사이트 필터"><option value="ALL">전체 사이트</option></select>
+            <select id="sortFilter" class="filter-select" onchange="onFilterChanged()" aria-label="정렬 기준">
+              <option value="DEADLINE_ASC">마감임박순</option>
+              <option value="REG_DESC">최신등록순</option>
+              <option value="PROB_DESC">합격확률순</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="highProbToggleBtn" onclick="toggleHighProbFilter()">90%+</button>
+          </div>
+          <div class="toolbar-bottom">
+            <div class="summary-chips" id="quickKeywordBar"></div>
+            <div class="toolbar-meta-actions">
+              <span class="chip num" id="hiddenExpiredBadge">마감숨김</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="selectAllVisible()">전체선택</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="clearSelection()">해제</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="tabContentArea"></section>
+      </main>
     </div>
-
-    <main class="container">
-      <!-- KPI 요약 바 -->
-      <section class="kpi-grid" aria-label="트랙별 현황">
-        <button type="button" class="kpi-card" onclick="switchTab('career')" title="정규·계약직">
-          <span class="kpi-label">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-            정규
-          </span>
-          <span class="kpi-value num" id="kpiCareerCount">0</span>
-        </button>
-        <button type="button" class="kpi-card" onclick="switchTab('alba')" title="알바·단기">
-          <span class="kpi-label">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            알바
-          </span>
-          <span class="kpi-value num" id="kpiAlbaCount">0</span>
-        </button>
-        <button type="button" class="kpi-card" onclick="switchTab('freelance')" title="숨고·외주">
-          <span class="kpi-label">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
-            외주
-          </span>
-          <span class="kpi-value num" id="kpiFreelanceCount">0</span>
-        </button>
-        <button type="button" class="kpi-card" onclick="switchTab('contests')" title="공모·지원사업">
-          <span class="kpi-label">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-            공모
-          </span>
-          <span class="kpi-value num" id="kpiContestCount">0</span>
-        </button>
-        <button type="button" class="kpi-card" onclick="switchTab('career_analysis')" title="평균 채용예측률">
-          <span class="kpi-label">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            평균
-          </span>
-          <span class="kpi-value num" id="kpiAvgProb">91%</span>
-        </button>
-      </section>
-
-      <!-- 검색 · 필터 · 실시간 수집 툴바 -->
-      <section class="toolbar" aria-label="공고 검색 및 필터">
-        <div class="search-box">
-          <div class="search-input-wrap">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input
-              type="text"
-              id="searchInput"
-              class="search-input"
-              placeholder="키워드 검색"
-              oninput="onFilterChanged()"
-              onkeydown="if(event.key==='Enter') triggerLiveCrawl()"
-            />
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="liveCrawlBtn" onclick="triggerLiveCrawl()" title="키워드 실시간 수집">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            수집
-          </button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="resetSearchFilter()" title="필터 초기화">초기화</button>
-        </div>
-
-        <div class="filter-row">
-          <select id="regionFilter" class="filter-select" onchange="onFilterChanged()" aria-label="지역 필터">
-            <option value="ALL">전체 지역</option>
-            <option value="서울">서울</option>
-            <option value="경기·인천">경기·인천</option>
-            <option value="부산·울산·경남">부산·울산·경남</option>
-            <option value="대구·경북">대구·경북</option>
-            <option value="대전·충청">대전·충청</option>
-            <option value="광주·전라">광주·전라</option>
-            <option value="강원·제주">강원·제주</option>
-            <option value="재택·전국">재택·전국</option>
-          </select>
-          <select id="siteFilter" class="filter-select" onchange="onFilterChanged()" aria-label="사이트 필터">
-            <option value="ALL">전체 사이트</option>
-          </select>
-          <select id="sortFilter" class="filter-select" onchange="onFilterChanged()" aria-label="정렬 기준">
-            <option value="DEADLINE_ASC">마감임박순</option>
-            <option value="REG_DESC">최신등록순</option>
-            <option value="PROB_DESC">합격확률순</option>
-          </select>
-          <button type="button" class="btn btn-outline btn-sm" id="highProbToggleBtn" onclick="toggleHighProbFilter()" title="채용·수주 예측률 90% 이상 공고만 보기">
-            90%+
-          </button>
-        </div>
-
-        <!-- 빠른 키워드 칩 + 마감 숨김 & 선택 도구 -->
-        <div class="toolbar-bottom">
-          <div class="summary-chips" id="quickKeywordBar"></div>
-          <div class="toolbar-meta-actions">
-            <span class="chip num" id="hiddenExpiredBadge" title="일반 목록에서는 마감 공고를 자동 숨김 처리합니다.">마감숨김</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="selectAllVisible()">전체선택</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="clearSelection()">해제</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 컨텐츠 영역 -->
-      <section id="tabContentArea"></section>
-    </main>
-  </div>
   </div> <!-- /#workspaceSplit -->
 
-  <!-- 3) Dooray 일정·업무 생성/수정 모달 (전역 오버레이: 45% 패널 갇힘 방지) -->
+  <!-- 전역 모달 3종 -->
   <div class="modal-backdrop" id="doorayModal" onclick="if(event.target===this) closeDoorayModal()">
     <div class="modal-content confirm-box" role="dialog" aria-modal="true" aria-labelledby="doorayModalTitle">
       <div class="modal-header">
@@ -468,7 +393,6 @@
     </div>
   </div>
 
-  <!-- 선택된 공고 일괄 처리 플로팅 바 -->
   <div class="batch-floating-bar" id="batchFloatingBar" aria-live="polite">
     <span><strong id="floatingSelectedCount" class="num">0</strong>건 선택</span>
     <div class="batch-floating-actions">
@@ -477,11 +401,9 @@
     </div>
   </div>
 
-  <!-- 숨겨진 파일 인풋 -->
   <input type="file" id="hiddenResumeFileInput" accept=".json,.txt,.md,.html" style="display:none;" onchange="handleFileUploadSelected(event)" />
   <input type="file" id="hiddenPortfolioFileInput" accept=".mp4,.mov,.pdf,.pptx,.zip,.json,.txt" style="display:none;" onchange="handlePortfolioUploadSelected(event)" />
 
-  <!-- 1) 공고 합격진단 & 사이트 맞춤 변환 모달 -->
   <div class="modal-backdrop" id="docModal" onclick="if(event.target===this) closeDocModal()">
     <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -505,7 +427,6 @@
     </div>
   </div>
 
-  <!-- 2) 데이터 변경 확인 / 입력 모달 -->
   <div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-content confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
       <div class="modal-header">
@@ -514,9 +435,7 @@
       </div>
       <div class="modal-body">
         <p id="confirmModalMessage" style="font-size:13.5px;color:var(--text-main);line-height:1.5;white-space:pre-line;"></p>
-        <div id="confirmModalInputWrap" style="display:none;">
-          <input type="text" id="confirmModalInput" class="field-input" autocomplete="off" />
-        </div>
+        <div id="confirmModalInputWrap" style="display:none;"><input type="text" id="confirmModalInput" class="field-input" autocomplete="off" /></div>
         <div id="confirmModalSub" class="one-liner" style="font-size:12px;"></div>
       </div>
       <div class="modal-footer">
@@ -530,7 +449,7 @@
 
   <script src="data/db_seed.js"></script>
   <script src="data/ai_career_seed.js"></script>
-  <script src="app.js?v=astro4"></script>
-  <script type="module" src="mars_diorama.js?v=astro4"></script>
+  <script src="app.js?v=lun1"></script>
+  <script type="module" src="lun_dome.js?v=lun1"></script>
 </body>
 </html>
